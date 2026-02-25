@@ -6,7 +6,7 @@ theorem mathd_algebra_513
   (h₀ : 3 * a + 2 * b = 5)
   (h₁ : a + b = 2) :
   a = 1 ∧ b = 1 := by
-  sorry
-
+  constructor <;> linarith [h₀, h₁]
 theorem eq_four : ∀ a b c d : Nat, a = b → a = d → a = c → c = b := by
-  sorry
+  intro a b c d hab had hac
+  exact hac.symm.trans hab
